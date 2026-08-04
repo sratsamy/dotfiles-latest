@@ -15,6 +15,8 @@ curl -sS https://starship.rs/install.sh | sh
 echo "Installing herdr"
 curl -fsSL https://herdr.dev/install.sh | sh
 
+herdr integration install claude
+
 # config directory
 mkdir -p ~/.config/wezterm
 
@@ -27,3 +29,7 @@ ln -s ~/.dotfiles/starship/starship.toml ~/.config/starship.toml
 ln -s ~/.dotfiles/nvim ~/.config/nvim
 ln -s ~/.dotfiles/wezterm ~/.config/wezterm
 ln -s ~/.dotfiles/herdr ~/.config/herdr
+
+echo
+echo "Run the following to complete herdr configuration: "
+echo "npx skills add herdrdev/herdr --skill herdr -g"
