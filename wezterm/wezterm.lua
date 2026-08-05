@@ -34,9 +34,14 @@ config.color_schemes = {
   },
 }
 
+-- config.color_scheme = "Josean"
 -- config.color_scheme = "rose-pine-moon"
 -- config.color_scheme = "Nord (Gogh)"
-config.color_scheme = "Josean"
+-- config.color_scheme = 'Aardvark Blue'
+-- config.color_scheme = "iTerm2 Dark Background"
+-- config.color_scheme = "iTerm2 Default"
+-- config.color_scheme = "Builtin Solarized Dark"
+config.color_scheme = "Builtin Dark"
 
 
 return config

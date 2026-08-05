@@ -176,6 +176,7 @@ bind M-S display-popup -E "\
     xargs -I {} tmux kill-session -t {}"
 
 # Create vertical split
+unbind '%'
 unbind '|'
 bind '|' split-window -h
 

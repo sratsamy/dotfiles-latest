@@ -29,7 +29,7 @@ fi
 
 # # Add 'ssh' to beginning of name for easier identification
 # # selected_name=$ssh_name
-# # selected_name="SSH-$ssh_name"
+selected_name="SSH-$ssh_name"
 # # Debugging below
 # # tmux display-message -d 3000 "ssh_name: $ssh_name"
 # # sleep 3
@@ -80,6 +80,5 @@ if ! tmux has-session -t=$selected_name 2>/dev/null; then
 	tmux new-session -s "$selected_name" -d "ssh $ssh_name"
 fi
 
-echo "Switching to $selected_name"
 # Switch to the tmux session with the name derived from the selected directory
 tmux switch-client -t $selected_name
