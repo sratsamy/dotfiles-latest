@@ -139,7 +139,12 @@ set-hook -gu session-created
 #
 # bind s choose-tree -Zs -O time
 # bind s choose-tree -Zs -O time -y
-bind s choose-tree -Zs -O time -F "#{session_windows}"
+# Changed -O time -> -O creation on 2026-07-30: on my Intel Hackintosh (tmux
+# 3.7b), "time" is not a valid sort-order value and threw "invalid sort order"
+# when pressing prefix+s. Only ‘index’, ‘name’, ‘creation’ are accepted here.
+# If this breaks sorting on the M4 Mac's tmux build, that's why - check its
+# tmux -V and accepted -O values before reverting.
+bind s choose-tree -Zs -O creation -F "#{session_windows}"
 # -y at the end is a feature I requested so that the session is closed without confirmation
 # https://github.com/tmux/tmux/issues/4152
 # bind s choose-tree -Zs -O time -F "#{session_windows}" -y
@@ -255,9 +260,9 @@ bind M-L run-shell ~/github/dotfiles-latest/tmux/layouts/2x3/apply_layout.sh
 # sense whatsoever, because it's not ergonomic, but I call them from
 # bettertouchtool, and BTT is called from karabiner-elements
 
-tmux_sessionizer="~/.dotfiles/tmux/tools/prime/tmux-sessionizer.sh"
+tmux_sessionizer="~/.dotfiles/tmux/tools/touy/tmux-sessionizer.sh"
 tmux_sshonizer_agen="~/.dotfiles/tmux/tools/touy/tmux-sshonizer-agen.sh"
-ssh_select="~/.dotfiles/tmux/tools/linkarzu/ssh-select.sh"
+ssh_select="~/.dotfiles/tmux/tools/touy/ssh-select.sh"
 ## Script below goes through you `~/.ssh/config` file and shows the hosts in an fzf menu
 ssh_config_select="~/.dotfiles/tmux/tools/touy/ssh_config_select.sh"
 #daily_note="~/github/dotfiles-latest/scripts/macos/mac/misc/300-dailyNote.sh"
