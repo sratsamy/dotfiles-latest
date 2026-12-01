@@ -11,29 +11,101 @@ wanted from AeroSpace are both here.
 | `amethyst.yml` | `~/.config/amethyst/` (whole dir symlinked) | Overrides the in-app Preferences UI |
 | `layouts/accordion.js` | symlinked *into* `~/Library/Application Support/Amethyst/Layouts/` | Only this path is scanned — no XDG support for layouts as of 0.25.1 |
 
-Install (also in `../bootstrap.2026.sh`):
+## Set up on a new Mac
+
+An agent or a person can follow these steps on a Mac that has this dotfiles
+repo pulled. Run the steps in order, and check each result before the next
+step. `../bootstrap.2026.sh` has the same install commands.
+
+### 1. Check the dotfiles link
+
+`~/.dotfiles` must point at this repo.
+
+```sh
+ls -la ~/.dotfiles
+ls ~/.dotfiles/amethyst/amethyst.yml ~/.dotfiles/amethyst/layouts/accordion.js
+```
+
+If `~/.dotfiles` does not exist, link it to the repo folder:
+
+```sh
+ln -s ~/code/dotfiles-latest ~/.dotfiles
+```
+
+### 2. Stop AeroSpace
+
+AeroSpace and Amethyst must not run at the same time.
+
+```sh
+pgrep -lf -i aerospace && osascript -e 'quit app "AeroSpace"'
+```
+
+Tell the user to remove AeroSpace from System Settings > General > Login Items.
+
+### 3. Install Amethyst
 
 ```sh
 brew install --cask amethyst
+```
+
+If Homebrew is not installed or is blocked, tell the user to download
+Amethyst from https://github.com/ianyh/Amethyst/releases and drag it to
+`/Applications`.
+
+### 4. Link the config and the accordion layout
+
+Before you link, look at the targets. If `~/.config/amethyst` or the layout
+link already exists, show it to the user and ask before you replace it.
+
+```sh
+ls -la ~/.config/amethyst ~/Library/Application\ Support/Amethyst/Layouts 2>&1
+
 ln -s ~/.dotfiles/amethyst ~/.config/amethyst
 mkdir -p ~/Library/Application\ Support/Amethyst/Layouts
 ln -s ~/.dotfiles/amethyst/layouts/accordion.js ~/Library/Application\ Support/Amethyst/Layouts/accordion.js
 defaults write com.amethyst.Amethyst disable-dotfile-conflict-warning -bool true
 ```
 
-`Layouts` must be a real directory with the `.js` files symlinked into it.
-Symlinking `Layouts` itself does not work: `LayoutType.availableLayoutStrings()`
-fails to enumerate it and swallows the error (`log.error("failed to parse custom
-layouts")`), so the layout just never shows up and its hotkey is never bound.
-Verify a layout loaded with:
+`Layouts` must be a real folder with `accordion.js` linked into it. Do not
+link the `Layouts` folder itself: Amethyst then ignores the layout without an
+error.
+
+### 5. Start Amethyst and give it Accessibility permission
+
+An agent cannot grant this permission. The user must do it.
 
 ```sh
+open -a Amethyst
+open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+```
+
+Tell the user:
+
+1. Find Amethyst in the list and turn it on.
+2. If Amethyst is not in the list, click `+`, select `/Applications/Amethyst.app`, and click Open.
+3. Confirm with the password or Touch ID.
+4. Press `alt+shift+z` to relaunch Amethyst.
+
+If the switch is greyed out, an MDM profile blocks it. The user must ask IT
+to allow Amethyst.
+
+### 6. Verify
+
+```sh
+pgrep -lf Amethyst
 defaults read com.amethyst.Amethyst | grep select-accordion-layout
 ```
 
-Then grant Accessibility permission in System Settings → Privacy & Security, and
-enable "Start at login" in Amethyst's General preferences if wanted (that one is
-app-pref only, not settable from this file).
+Both commands must print a line. Then ask the user to press `alt+space`. A
+popup with the layout name must appear in the middle of the screen.
+
+If `alt+space` does nothing, another app (Raycast, Alfred, an input-source
+switcher) uses that shortcut. Change `cycle-layout` in `amethyst.yml`.
+
+### 7. Optional
+
+Tell the user they can turn on "Start at login" in Amethyst Preferences >
+General. `amethyst.yml` cannot set it.
 
 ## The two features
 
