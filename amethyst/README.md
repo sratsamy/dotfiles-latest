@@ -68,6 +68,7 @@ top/bottom instead of left/right.
 | `alt+p` / `alt+n` | focus prev / next screen |
 | `alt+w` `alt+e` `alt+r` | focus screen 1 / 2 / 3 |
 | `alt+shift+w/e/r` | throw window to screen 1 / 2 / 3 |
+| `alt+shift+n` / `alt+shift+p` | move window to next / previous screen (wraps) |
 | `alt+shift+1..9` | throw window to macOS Space 1..9 |
 | `alt+shift+←/→` | throw window to Space left / right |
 | `alt+t` / `alt+shift+t` | float this window / disable tiling |

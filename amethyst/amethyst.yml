@@ -126,7 +126,7 @@ ignore-menu-bar: false
 # AeroSpace's `on-focused-monitor-changed = move-mouse monitor-lazy-center`.
 mouse-follows-focus: true
 focus-follows-mouse: false
-mouse-swaps-windows: false
+mouse-swaps-windows: true
 mouse-resizes-windows: true
 float-small-windows: true
 small-window-size: 500
